@@ -8,7 +8,7 @@ root.render(
   <>
     <Canvas
       style={{ touchAction: "none" }}
-      shadows
+      shadows="percentage"
       camera={{
         fov: 45,
         near: 0.1,

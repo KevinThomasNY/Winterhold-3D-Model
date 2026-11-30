@@ -12,7 +12,7 @@ export default {
     base: './',
     server:
     {
-        host: true,
+        host: isCodeSandbox,
         open: !isCodeSandbox // Open if it's not a CodeSandbox
     },
     build:
