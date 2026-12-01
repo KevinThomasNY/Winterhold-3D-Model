@@ -2,7 +2,7 @@
 
 ### Website Link: [Click Here](https://winterhold-3d-model.vercel.app/)
 
-<img src="./public/Winterhold_readme_image.png">
+![Winterhold University 3D model with cyan data streams and lit status indicators on a charcoal background](./public/Winterhold_readme_image.png)
 
 ## About
 

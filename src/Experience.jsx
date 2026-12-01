@@ -7,8 +7,8 @@ export default function Experience() {
   return (
     <>
       <Perf position="bottom-left" />
-      <directionalLight castShadow position={[1, 2, 3]} intensity={1.5 * Math.PI} />
-      <ambientLight intensity={0.5 * Math.PI} />
+      <directionalLight castShadow position={[1, 4, 2]} intensity={2.2} />
+      <ambientLight intensity={0.3} />
       <Suspense
         fallback={
           <Text

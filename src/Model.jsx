@@ -1,46 +1,37 @@
 import { useAnimations, useGLTF } from "@react-three/drei";
 import { useEffect } from "react";
 import { useControls } from "leva";
-export default function Model() {
-  const model = useGLTF("./Winterhold3DModel.glb");
-  const animations = useAnimations(model.animations, model.scene);
+import { animationClips, extendModelLoader, modelUrl } from "./modelAsset.js";
 
-  const { animationName } = useControls({
-    animationName: {
-      value: "Both_Fans",
-      options: {
-        "Fan 1": "BAC_M_Fan_Final_0Action.001",
-        "Fan 2": "BAC_M_Fan_Final_0Action.003",
-        "Play Both": "Both_Fans",
-        "Stop Animation": "Stop_animation",
-      },
+const allClips = Object.values(animationClips);
+const playbackOptions = {
+  "Play All": "all",
+  ...animationClips,
+  "Stop All": "stop",
+};
+
+export default function Model() {
+  const model = useGLTF(modelUrl, true, true, extendModelLoader);
+  const { actions, mixer } = useAnimations(model.animations, model.scene);
+
+  const { animation } = useControls({
+    animation: {
+      label: "Animation",
+      value: "all",
+      options: playbackOptions,
     },
   });
+
   useEffect(() => {
-    if (animationName === "Stop Animation") {
-      animations.actions["BAC_M_Fan_Final_0Action.001"].fadeOut(0.1);
-      animations.actions["BAC_M_Fan_Final_0Action.003"].fadeOut(0.1);
-    } else if (animationName === "Both_Fans") {
-      animations.actions["BAC_M_Fan_Final_0Action.001"]
-        .reset()
-        .fadeIn(0.1)
-        .play();
-      animations.actions["BAC_M_Fan_Final_0Action.003"]
-        .reset()
-        .fadeIn(0.1)
-        .play();
-    } else {
-      const action = animations.actions[animationName];
-      if (action) {
-        action.reset().fadeIn(0.1).play();
-      }
+    if (animation === "stop") return;
+
+    const clips = animation === "all" ? allClips : [animation];
+    for (const name of clips) {
+      actions[name]?.reset().play();
     }
 
-    return () => {
-      animations.actions["BAC_M_Fan_Final_0Action.001"].fadeOut(0.1);
-      animations.actions["BAC_M_Fan_Final_0Action.003"].fadeOut(0.1);
-    };
-  }, [animationName]);
+    return () => mixer.stopAllAction();
+  }, [actions, animation, mixer]);
 
   return (
     <primitive
@@ -51,4 +42,4 @@ export default function Model() {
     />
   );
 }
-useGLTF.preload("./Winterhold3DModel.glb");
+useGLTF.preload(modelUrl, true, true, extendModelLoader);

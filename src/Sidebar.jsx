@@ -1,5 +1,12 @@
 import React, { useState } from "react";
 import "flowbite";
+import { modelUrl } from "./modelAsset.js";
+
+const toggleClassName =
+  "mr-2 rounded-lg border border-slate-500 bg-slate-800 px-5 py-2.5 text-sm font-medium text-cyan-100 hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300";
+const linkClassName =
+  "flex items-center rounded-lg p-2 text-base font-normal text-slate-200 hover:bg-slate-700 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300";
+
 const Sidebar = () => {
   const [showSidebar, setShowSidebar] = useState(true);
 
@@ -12,7 +19,7 @@ const Sidebar = () => {
       <div className="fixed bottom-0 right-0">
         <button
           onClick={handleToggleSidebar}
-          className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 mr-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800"
+          className={toggleClassName}
           type="button"
           data-drawer-target="drawer-navigation"
           data-drawer-show="drawer-navigation"
@@ -27,7 +34,7 @@ const Sidebar = () => {
           <div className="fixed bottom-0 right-0">
             <button
               onClick={handleToggleSidebar}
-              className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 mr-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800"
+              className={toggleClassName}
               type="button"
               data-drawer-target="drawer-navigation"
               data-drawer-show="drawer-navigation"
@@ -40,13 +47,13 @@ const Sidebar = () => {
 
           <div
             id="drawer-navigation"
-            className="fixed top-0 left-0 z-40 w-96 h-screen p-4 overflow-y-auto bg-slate-50 dark:bg-gray-800"
+            className="fixed top-0 left-0 z-40 w-96 h-screen p-4 overflow-y-auto border-r border-slate-700 bg-[#222430] text-slate-200"
             tabIndex="-1"
             aria-labelledby="drawer-navigation-label"
           >
             <h5
               id="drawer-navigation-label"
-              className="text-base font-semibold text-gray-500 uppercase dark:text-gray-400"
+              className="text-base font-semibold text-slate-300 uppercase"
             >
               Winterhold 3D Model
             </h5>
@@ -55,7 +62,7 @@ const Sidebar = () => {
               type="button"
               data-drawer-hide="drawer-navigation"
               aria-controls="drawer-navigation"
-              className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 absolute top-2.5 right-2.5 inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white"
+              className="absolute top-2.5 right-2.5 inline-flex items-center rounded-lg p-1.5 text-sm text-slate-300 hover:bg-slate-700 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
             >
               <svg
                 aria-hidden="true"
@@ -73,29 +80,29 @@ const Sidebar = () => {
               <span className="sr-only">Close menu</span>
             </button>
             <div className="py-4 overflow-y-auto">
-              <h1 className="font-bold text-3xl">About</h1>
+              <h1 className="font-bold text-3xl text-slate-50">About</h1>
               <p className="py-2">
                 This 3D model was created using Blender for a System Design and
                 Implementation class.{" "}
                 <a
                   href="https://github.com/KevinThomasNY/Winterhold-University"
                   target="_blank"
-                  className="text-blue-500 underline hover:text-blue-700"
+                  className="rounded-sm text-cyan-300 underline hover:text-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
                 >
                   Github Link <br />
                 </a>{" "}
-                The model includes a fan animation that can be controlled in the
-                upper right corner. Below is a link where you can download the
-                model in .glb format. The model is 100% free and you can use it
-                without restrictions.
+                Use the Animation menu in the upper right to play the fans,
+                data flow, and ambient light signals. You can download the
+                model as a free-to-use GLB file below.
               </p>
             </div>
             <div className=" overflow-y-auto">
               <ul className="space-y-2">
                 <li>
                   <a
-                    href="./Winterhold3DModel.glb"
-                    className="flex items-center p-2 text-base font-normal text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                    href={modelUrl}
+                    download
+                    className={linkClassName}
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -121,7 +128,7 @@ const Sidebar = () => {
                   <a
                     href="https://github.com/KevinThomasNY/Winterhold-3D-Model"
                     target="_blank"
-                    className="flex items-center p-2 text-base font-normal text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                    className={linkClassName}
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -147,7 +154,7 @@ const Sidebar = () => {
                   <a
                     href="https://kevinthomas.vercel.app/"
                     target="_blank"
-                    className="flex items-center p-2 text-base font-normal text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                    className={linkClassName}
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -173,7 +180,7 @@ const Sidebar = () => {
             </div>
           </div>
 
-          <button onClick={handleToggleSidebar}>Toggle Sidebar</button>
+          <button className="text-slate-200" onClick={handleToggleSidebar}>Toggle Sidebar</button>
         </div>
       )}
     </>
