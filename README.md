@@ -2,7 +2,7 @@
 
 ### Website Link: [Click Here](https://winterhold-3d-model.vercel.app/)
 
-![Winterhold University 3D model with cyan data streams and lit status indicators on a charcoal background](./public/winterhold-model-preview.png)
+![Close-up of the Winterhold University 3D model showing the server towers, cyan waterfall, and illuminated database rings](./public/winterhold-model-closeup.png)
 
 ## About
 
