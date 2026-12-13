@@ -1,4 +1,7 @@
-import { useAnimations, useGLTF } from "@react-three/drei";
+import { useAnimations } from "@react-three/drei";
+import { useLoader } from "@react-three/fiber";
+import { GLTFLoader } from "three-stdlib";
+import { preload } from "react-dom";
 import { useEffect } from "react";
 import { useControls } from "leva";
 import { animationClips, extendModelLoader, modelUrl } from "./modelAsset.js";
@@ -10,8 +13,25 @@ const playbackOptions = {
   "Stop All": "stop",
 };
 
+function updateProgress(fraction) {
+  const percent = Math.floor(fraction * 100) + "%";
+  document.getElementById("loading-bar").style.width = percent;
+  document.getElementById("loading-percent").textContent = percent;
+}
+
 export default function Model() {
-  const model = useGLTF(modelUrl, true, true, extendModelLoader);
+  const model = useLoader(GLTFLoader, modelUrl, extendModelLoader, ({ loaded, total }) => {
+    if (total) updateProgress(loaded / total);
+  });
+
+  useEffect(() => {
+    const overlay = document.getElementById("loading");
+    if (!overlay) return;
+    updateProgress(1);
+    const fade = overlay.animate({ opacity: [1, 0] }, 300);
+    fade.onfinish = () => overlay.remove();
+  }, []);
+
   const { actions, mixer } = useAnimations(model.animations, model.scene);
 
   const { animation } = useControls({
@@ -42,4 +62,4 @@ export default function Model() {
     />
   );
 }
-useGLTF.preload(modelUrl, true, true, extendModelLoader);
+preload(modelUrl, { as: "fetch", crossOrigin: "anonymous" });

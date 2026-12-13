@@ -1,4 +1,4 @@
-import { Text, PresentationControls } from "@react-three/drei";
+import { PresentationControls } from "@react-three/drei";
 import { Perf } from "r3f-perf";
 import Model from "./Model";
 import { Suspense } from "react";
@@ -9,20 +9,7 @@ export default function Experience() {
       <Perf position="bottom-left" />
       <directionalLight castShadow position={[1, 4, 2]} intensity={2.2} />
       <ambientLight intensity={0.3} />
-      <Suspense
-        fallback={
-          <Text
-            position={[-1, 0, 0.7]}
-            rotation={[0, 0.45, 0]}
-            fontSize={2}
-            color="limegreen"
-            anchorX="center"
-            anchorY="middle"
-          >
-            Loading...
-          </Text>
-        }
-      >
+      <Suspense fallback={null}>
         <PresentationControls
           snap
           global={true}

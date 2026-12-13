@@ -16,7 +16,7 @@ const Sidebar = () => {
 
   return (
     <>
-      <div className="fixed bottom-0 right-0">
+      <div className="fixed bottom-0 right-0 max-[460px]:bottom-28">
         <button
           onClick={handleToggleSidebar}
           className={toggleClassName}
@@ -47,7 +47,7 @@ const Sidebar = () => {
 
           <div
             id="drawer-navigation"
-            className="fixed top-0 left-0 z-40 w-96 h-screen p-4 overflow-y-auto border-r border-slate-700 bg-[#222430] text-slate-200"
+            className="fixed inset-y-0 left-0 z-40 w-96 max-sm:w-full max-md:top-24 p-4 overflow-y-auto border-r border-slate-700 bg-[#222430] text-slate-200"
             tabIndex="-1"
             aria-labelledby="drawer-navigation-label"
           >
